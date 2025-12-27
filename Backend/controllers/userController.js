@@ -134,7 +134,7 @@ const registerUser = async (req, res) => {
     await user.save();
 
     // 4️⃣ CREATE RESET URL
-   const resetUrl = `http://localhost:5174/reset-password/${resetToken}`;
+   const resetUrl =  `${process.env.FRONTEND_URL}/reset-password/${token}`;
 
     // 5️⃣ SEND EMAIL
     await SendEmail({
